@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "id": "framelet_svd_audio",
+  "title": "Framelet-SVD 音频水印",
+  "english": "Framelet-SVD Audio Watermark",
+  "category": "内容水印",
+  "summary": "使用 Framelet 和 SVD 将重复二值水印嵌入 WAV，并提供提取所需的辅助数据。",
+  "description": "参考 Kumar 与 Kanhe 2023 年的 Framelet-SVD 音频水印论文。本项目使用固定 alpha 和随机二值水印，所有帧均参与嵌入，立体声会转换为单声道；提取需要辅助矩阵，不是盲水印。Framelet 尚未与论文工具校准，效果不代表论文结果。服务只用于本机体验，不提供版权确权或安全保证。",
+  "team": "A057",
+  "version": "0.1.0",
+  "runtime": "本机 Python 服务 · CPU",
+  "inputs": [{ "name": "audio", "label": "WAV 音频", "kind": "audio", "accept": ["audio/wav", "audio/x-wav", "audio/wave"], "required": true, "max_mb": 5 }],
+  "parameters": [
+    { "name": "alpha", "label": "嵌入强度 alpha", "type": "number", "default": 0.05, "min": 0.001, "max": 0.3, "step": 0.001, "required": true, "help": "固定嵌入强度；本接口不执行自适应优化。" },
+    { "name": "frame_length", "label": "帧长度 / 样本", "type": "select", "default": "512", "required": true, "options": [
+      { "value": "128", "label": "128" }, { "value": "256", "label": "256" },
+      { "value": "512", "label": "512" }, { "value": "1024", "label": "1024" }
+    ] },
+    { "name": "payload_bits", "label": "循环水印长度 / 位", "type": "integer", "default": 12, "min": 1, "max": 900, "required": true, "help": "不是比特率；音频必须有足够帧数容纳完整水印。" },
+    { "name": "seed", "label": "随机水印种子", "type": "integer", "default": 2026, "min": 0, "max": 2147483647, "required": true }
+  ],
+  "examples": [{
+    "title": "合成音频水印示例",
+    "description": "使用平台自生成的合成音频，经本项目固定 alpha 嵌入得到输出。建议对比试听；本示例不代表真实音乐或语音的实验结论。",
+    "input": { "src": "samples/audio_original.wav", "kind": "audio", "label": "原始合成音" },
+    "output": { "src": "samples/framelet_svd_audio/watermarked.wav", "kind": "audio", "label": "水印合成音" },
+    "parameters": { "alpha": 0.05, "frame_length": "512", "payload_bits": 12, "seed": 2026 }
+  }],
+  "adapter": { "type": "http", "endpoint": "http://127.0.0.1:8765/process" }
+}

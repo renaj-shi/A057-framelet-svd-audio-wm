@@ -1,0 +1,10 @@
+﻿Attack,files,bit_errors,bits,ber_percent
+amplitude_scale_0.9,5,0,4500,0.0
+awgn_20db,5,0,4500,0.0
+crop_5x2000_noise,5,0,4500,0.0
+lowpass_12000hz,5,0,4500,0.0
+lowpass_20000hz,5,0,4500,0.0
+median_filter_3,5,0,4500,0.0
+mp3_64kbps,5,0,4500,0.0
+requantize_16_8_16,5,0,4500,0.0
+resampling_x2,5,0,4500,0.0

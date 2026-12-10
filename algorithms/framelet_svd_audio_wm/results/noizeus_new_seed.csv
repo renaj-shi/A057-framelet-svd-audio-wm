@@ -1,0 +1,3 @@
+﻿attack,files,bits,old_seed_errors,new_seed_errors,old_seed_ber_percent,new_seed_ber_percent
+awgn_20db,30,3600,1,2,0.027777777777777776,0.05555555555555555
+crop_5x2000_noise,30,3600,176,40,4.888888888888889,1.1111111111111112

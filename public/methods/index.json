@@ -1,4 +1,5 @@
 [
   "image_watermark.json",
-  "audio_marker.json"
+  "audio_marker.json",
+  "framelet_svd_audio.json"
 ]
